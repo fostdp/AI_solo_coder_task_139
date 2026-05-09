@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>经典纸牌接龙</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <div id="mode-selector" class="mode-selector">
+      <h2>选择游戏模式</h2>
+      <div class="mode-grid">
+        <button class="mode-btn" data-mode="klondike">
+          <div class="mode-icon">♠</div>
+          <div class="mode-name">克朗代克</div>
+          <div class="mode-desc">经典接龙</div>
+        </button>
+        <button class="mode-btn" data-mode="spider">
+          <div class="mode-icon">🕷️</div>
+          <div class="mode-name">蜘蛛纸牌</div>
+          <div class="mode-desc">更有挑战</div>
+        </button>
+        <button class="mode-btn" data-mode="freecell">
+          <div class="mode-icon">🆓</div>
+          <div class="mode-name">自由接龙</div>
+          <div class="mode-desc">几乎都能赢</div>
+        </button>
+      </div>
+      <div class="daily-section">
+        <h3>🏆 每日挑战</h3>
+        <p class="daily-desc">固定牌局，比谁步数更少</p>
+        <div class="mode-grid">
+          <button class="mode-btn daily" data-mode="klondike" data-daily="true">
+            <div class="mode-icon">♠</div>
+            <div class="mode-name">每日克朗代克</div>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="game-area" class="game-area hidden">
+      <div class="header">
+        <button id="back-btn" class="btn btn-secondary">← 返回</button>
+        <h1 id="game-title">克朗代克接龙</h1>
+        <div class="header-right">
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">步数:</span>
+              <span id="moves" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">时间:</span>
+              <span id="timer" class="stat-value">00:00</span>
+            </div>
+          </div>
+          <button id="hint-btn" class="btn btn-hint">💡 提示</button>
+          <button id="new-game" class="btn">新游戏</button>
+        </div>
+      </div>
+      
+      <div id="challenge-banner" class="challenge-banner hidden">
+        🏆 今日挑战 - 完成后查看排行榜
+      </div>
+      
+      <div class="game-board">
+        <div id="klondike-board" class="game-layout active">
+          <div class="top-row">
+            <div class="stock-area">
+              <div id="stock-pile" class="pile stock-pile"></div>
+              <div id="waste-pile" class="pile waste-pile"></div>
+            </div>
+            <div class="foundation-area">
+              <div id="foundation-0" class="pile foundation-pile" data-foundation="0"></div>
+              <div id="foundation-1" class="pile foundation-pile" data-foundation="1"></div>
+              <div id="foundation-2" class="pile foundation-pile" data-foundation="2"></div>
+              <div id="foundation-3" class="pile foundation-pile" data-foundation="3"></div>
+            </div>
+          </div>
+          
+          <div class="tableau-area">
+            <div id="tableau-0" class="pile tableau-pile" data-tableau="0"></div>
+            <div id="tableau-1" class="pile tableau-pile" data-tableau="1"></div>
+            <div id="tableau-2" class="pile tableau-pile" data-tableau="2"></div>
+            <div id="tableau-3" class="pile tableau-pile" data-tableau="3"></div>
+            <div id="tableau-4" class="pile tableau-pile" data-tableau="4"></div>
+            <div id="tableau-5" class="pile tableau-pile" data-tableau="5"></div>
+            <div id="tableau-6" class="pile tableau-pile" data-tableau="6"></div>
+          </div>
+        </div>
+        
+        <div id="spider-board" class="game-layout">
+          <div class="top-row spider-top">
+            <div class="stock-area">
+              <div id="spider-stock-pile" class="pile stock-pile"></div>
+            </div>
+            <div class="foundation-area spider-foundation">
+              <div id="spider-foundation-0" class="pile foundation-pile" data-foundation="0"></div>
+              <div id="spider-foundation-1" class="pile foundation-pile" data-foundation="1"></div>
+              <div id="spider-foundation-2" class="pile foundation-pile" data-foundation="2"></div>
+              <div id="spider-foundation-3" class="pile foundation-pile" data-foundation="3"></div>
+              <div id="spider-foundation-4" class="pile foundation-pile" data-foundation="4"></div>
+              <div id="spider-foundation-5" class="pile foundation-pile" data-foundation="5"></div>
+              <div id="spider-foundation-6" class="pile foundation-pile" data-foundation="6"></div>
+              <div id="spider-foundation-7" class="pile foundation-pile" data-foundation="7"></div>
+            </div>
+          </div>
+          
+          <div class="tableau-area spider-tableau">
+            <div id="spider-tableau-0" class="pile tableau-pile" data-tableau="0"></div>
+            <div id="spider-tableau-1" class="pile tableau-pile" data-tableau="1"></div>
+            <div id="spider-tableau-2" class="pile tableau-pile" data-tableau="2"></div>
+            <div id="spider-tableau-3" class="pile tableau-pile" data-tableau="3"></div>
+            <div id="spider-tableau-4" class="pile tableau-pile" data-tableau="4"></div>
+            <div id="spider-tableau-5" class="pile tableau-pile" data-tableau="5"></div>
+            <div id="spider-tableau-6" class="pile tableau-pile" data-tableau="6"></div>
+            <div id="spider-tableau-7" class="pile tableau-pile" data-tableau="7"></div>
+            <div id="spider-tableau-8" class="pile tableau-pile" data-tableau="8"></div>
+            <div id="spider-tableau-9" class="pile tableau-pile" data-tableau="9"></div>
+          </div>
+        </div>
+        
+        <div id="freecell-board" class="game-layout">
+          <div class="top-row freecell-top">
+            <div class="freecell-area">
+              <div id="freecell-0" class="pile freecell-pile" data-freecell="0"></div>
+              <div id="freecell-1" class="pile freecell-pile" data-freecell="1"></div>
+              <div id="freecell-2" class="pile freecell-pile" data-freecell="2"></div>
+              <div id="freecell-3" class="pile freecell-pile" data-freecell="3"></div>
+            </div>
+            <div class="foundation-area">
+              <div id="fc-foundation-0" class="pile foundation-pile" data-foundation="0"></div>
+              <div id="fc-foundation-1" class="pile foundation-pile" data-foundation="1"></div>
+              <div id="fc-foundation-2" class="pile foundation-pile" data-foundation="2"></div>
+              <div id="fc-foundation-3" class="pile foundation-pile" data-foundation="3"></div>
+            </div>
+          </div>
+          
+          <div class="tableau-area freecell-tableau">
+            <div id="fc-tableau-0" class="pile tableau-pile" data-tableau="0"></div>
+            <div id="fc-tableau-1" class="pile tableau-pile" data-tableau="1"></div>
+            <div id="fc-tableau-2" class="pile tableau-pile" data-tableau="2"></div>
+            <div id="fc-tableau-3" class="pile tableau-pile" data-tableau="3"></div>
+            <div id="fc-tableau-4" class="pile tableau-pile" data-tableau="4"></div>
+            <div id="fc-tableau-5" class="pile tableau-pile" data-tableau="5"></div>
+            <div id="fc-tableau-6" class="pile tableau-pile" data-tableau="6"></div>
+            <div id="fc-tableau-7" class="pile tableau-pile" data-tableau="7"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="win-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>🎉 恭喜你赢了！</h2>
+        <p>步数: <span id="final-moves"></span></p>
+        <p>时间: <span id="final-time"></span></p>
+        <div id="leaderboard-section" class="leaderboard hidden">
+          <h3>🏆 排行榜</h3>
+          <div id="leaderboard-list"></div>
+        </div>
+        <div id="name-input" class="hidden">
+          <input type="text" id="player-name" placeholder="输入你的名字" maxlength="10">
+        </div>
+        <div class="modal-buttons">
+          <button id="submit-score" class="btn hidden">提交成绩</button>
+          <button id="play-again" class="btn">再玩一次</button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="hint-overlay" class="hint-overlay hidden"></div>
+  </div>
+  
+  <script src="app.js"></script>
+</body>
+</html>
